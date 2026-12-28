@@ -49,9 +49,18 @@ const COVERS={},STORE=(()=>{
     }
     const sz=dir.reduce((n,x)=>n+x.byteLength,0),z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,sz,true);z.setUint32(16,off,true);
     return new Blob([...parts,...dir,z],{type:'application/zip'})}
+  /* covers named "Artist - Album.jpg" are matched to records by how alike the names are */
+  const pairs=t=>{t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/electric light orchestra/g,'elo').replace(/[^a-z0-9]/g,'');const m=new Map();for(let i=0;i<t.length-1;i++){const k=t.slice(i,i+2);m.set(k,(m.get(k)||0)+1)}m.n=Math.max(1,t.length-1);return m};
+  const alike=(a,b)=>{let n=0;for(const [k,v] of a)n+=Math.min(v,b.get(k)||0);return 2*n/(a.n+b.n)};
+  function match(names,recs){
+    const R=Object.entries(recs).map(([id,d])=>[id,pairs(d.artist+' '+d.title),pairs(d.title)]),all=[],out={},used=new Set();
+    names.forEach(n=>{const b=n.replace(/^.*\//,'').replace(/\.jpe?g$/i,''),f=pairs(b),t=pairs(b.split(' - ').slice(1).join(' ')||b);R.forEach(([id,x,y])=>{const s=(alike(f,x)+alike(t,y))/2;if(s>.45)all.push([s,n,id])})});
+    all.sort((a,b)=>b[0]-a[0]).forEach(([,n,id])=>{if(!out[n]&&!used.has(id)){out[n]=id;used.add(id)}});return out}
+  const small=async b=>{const m=await createImageBitmap(new Blob([b])),s=Math.min(m.width,m.height),z=Math.min(900,s),c=document.createElement('canvas');c.width=c.height=z;c.getContext('2d').drawImage(m,(m.width-s)/2,(m.height-s)/2,s,s,0,0,z,z);m.close?.();return new Uint8Array(await(await new Promise(r=>c.toBlob(r,'image/jpeg',.85))).arrayBuffer())};
   return{use:async n=>{try{await ready}catch(e){return null}return n==='db'?db:n==='assets'?assets:null},
     async load(file){
-      const d=await ready,es=await unzip(file);let covers=0,albums=0;const t=d.transaction(['albums','covers'],'readwrite'),pics=[];let next=null;
+      const d=await ready;let es=await unzip(file);const own=n=>/(^|\/)covers\/[\w-]+\.jpe?g$/i.test(n)||!/\.jpe?g$/i.test(n),ms=match(es.map(e=>e[0]).filter(n=>!own(n)),docs),ez=[];
+      for(const [n,b] of es)if(own(n))ez.push([n,b]);else if(ms[n])ez.push([`covers/${ms[n]}.jpg`,await small(b)]);es=ez;let covers=0,albums=0;const t=d.transaction(['albums','covers'],'readwrite'),pics=[];let next=null;
       for(const [n,b] of es){const m=n.match(/([\w-]+)\.jpe?g$/i);
         if(m){t.objectStore('covers').put(b.buffer,m[1]);pics.push([m[1],b.buffer]);covers++}
         else if(/(^|\/)albums\.json$/.test(n)){next=JSON.parse(new TextDecoder().decode(b));t.objectStore('albums').clear();for(const k in next){t.objectStore('albums').put(next[k],k);albums++}}}

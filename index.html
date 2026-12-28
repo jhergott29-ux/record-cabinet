@@ -44,6 +44,7 @@ header>div{max-width:1100px;margin:auto;display:flex;gap:8px;align-items:center}
 #room::before{content:"";position:absolute;inset:0;background:var(--ceil);clip-path:polygon(0 0,100% 0,100% 13%,24% 11%,0 2%)}
 #room h1{position:relative;font-size:clamp(30px,8vw,46px);font-weight:700;text-align:center;padding:0 16px}
 #room h1+p{position:relative;text-align:center;color:var(--soft);padding:6px 16px 22px}
+#lc{position:relative;margin:-8px auto 22px}
 #cab{position:relative;width:min(94vw,820px);margin:auto auto 0;z-index:1}
 #deck{display:grid;grid-template-columns:13% 33% 1fr 13%;align-items:end;gap:2%;padding:0 3%}
 .spk{aspect-ratio:.62;background:linear-gradient(100deg,#2c2a29,#141313 70%);border-radius:3px 3px 0 0;position:relative;box-shadow:0 0 0 1px #0006}
@@ -72,7 +73,7 @@ header>div{max-width:1100px;margin:auto;display:flex;gap:8px;align-items:center}
 #floor{min-height:max(76px,11vh);grid-auto-flow:column;justify-content:center;margin-top:-12px;background:linear-gradient(#0005,#0000 40%),repeating-linear-gradient(92deg,#a9512099 0 90px,#8d3d1499 90px 92px,#b7602c99 92px 170px,#7e361199 170px 172px),#9c4a1f;display:grid;place-items:center;padding-top:14px}
 #floor button{color:#fff;font-weight:600;min-height:44px;padding:0 18px;text-decoration:underline;text-underline-offset:4px}
 </style>
-<main id="room"><h1>My record cabinet</h1><p id="sum">Opening the cabinet…</p>
+<main id="room"><h1>My record cabinet</h1><p id="sum">Opening the cabinet…</p><button class="btn main" id="lc" hidden>Load my covers</button>
 <div id="cab"><div id="deck"><div class="spk"></div><button id="rack" data-go="rack"></button>
 <svg id="tt" viewBox="0 0 300 104" aria-hidden="true"><path d="M34 14h232l26 50H8z" fill="#cfd4d655" stroke="#8b8f92" stroke-width="1.5"/><ellipse cx="135" cy="51" rx="92" ry="24" fill="#8a8c8e"/><ellipse cx="135" cy="48" rx="90" ry="23" fill="#141212"/><ellipse cx="135" cy="48" rx="66" ry="16" fill="none" stroke="#333"/><ellipse cx="135" cy="48" rx="80" ry="20" fill="none" stroke="#2e2b2b"/><ellipse cx="135" cy="48" rx="28" ry="7" fill="#e58a2b"/><circle cx="135" cy="47" r="2" fill="#ddd"/><path d="M250 26l-18 26-34 9" fill="none" stroke="#c9ccce" stroke-width="4" stroke-linecap="round"/><circle cx="250" cy="28" r="8" fill="#2b2b2b"/><rect x="4" y="66" width="292" height="26" rx="3" fill="#1b1b1c"/><rect x="24" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><rect x="222" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><rect x="252" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><path d="M28 92h36v8H28zM236 92h36v8h-36z" fill="#0f0f10"/></svg>
 <div class="spk"></div></div>
@@ -239,7 +240,7 @@ const back=()=>{const t=trail.pop()??'';at=t;try{location.hash=t}catch(e){}route
 function room(){
   if(!ready)$('bays').innerHTML=[1,2,3].map(i=>`<div class="bay"><span class="in"></span><span class="lip">${PL[i][1]}</span><span class="door"></span></div>`).join('');
   else{
-    $('sum').textContent=Object.keys(COVERS).length?`${A.length} records. Tap a drawer to flip through it.`:`${A.length} records. Tap “Covers and backup” below to load your artwork.`;
+    $('sum').textContent=Object.keys(COVERS).length?`${A.length} records. Tap a drawer to flip through it.`:`${A.length} records. Your covers aren’t on this device yet.`;$('lc').hidden=!!Object.keys(COVERS).length;
     $('bays').innerHTML=[1,2,3].map(d=>{const l=inD(d),f=l[last[d]||0]||l[0];return `<button class="bay" data-go="drawer-${d}" aria-label="Open the ${PL[d][1].toLowerCase()} drawer, ${l.length} records"><span class="in">${f?sleeve(f):''}</span><span class="lip">${PL[d][1]}<small>${l.length} records</small></span><span class="door" style="--x:${d*30}%"></span></button>`}).join('');
   }
   const r=inD(0),f=r[last[0]||0]||r[0];$('rack').setAttribute('aria-label',`Open the top rack, ${r.length} records`);
@@ -381,6 +382,7 @@ $('cx').onclick=()=>$('cr').close();
 $('cs').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='Saving…';try{const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86)),u=await assets.upload(blob);if(await save(target,{cover:u.id})){$('cr').close();route()}}catch(x){$('cr').close();say(x?.message||'That photo didn’t upload. Try again.')}b.disabled=false;b.textContent='Use this cover'};
 /* covers and backup */
 $('bk').onclick=()=>{const n=Object.keys(COVERS).length;$('bs').textContent=n?`${n} covers on this device.`:'No covers on this device yet.';$('bd').showModal()};
+$('lc').onclick=()=>{$('bs').textContent='Pick your covers .zip file.';$('bd').showModal();$('zf').value='';$('zf').click()};
 $('bx').onclick=()=>$('bd').close();$('bi').onclick=()=>{$('zf').value='';$('zf').click()};
 $('zf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('bs').textContent='Loading…';try{const r=await STORE.load(f);$('bs').textContent=r.covers||r.albums?`Loaded ${r.covers} covers${r.albums?` and ${r.albums} records`:''}.`:'That file has no covers or records in it.';route()}catch(x){$('bs').textContent='That file couldn’t be read. Pick the .zip file itself.'}};
 $('be').onclick=async()=>{$('bs').textContent='Preparing…';try{await STORE.save();$('bs').textContent='Backup ready.'}catch(x){$('bs').textContent=x?.name==='AbortError'?'Backup cancelled.':'The backup couldn’t be saved. Try again.'}};
