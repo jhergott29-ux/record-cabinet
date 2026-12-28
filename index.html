@@ -44,7 +44,6 @@ header>div{max-width:1100px;margin:auto;display:flex;gap:8px;align-items:center}
 #room::before{content:"";position:absolute;inset:0;background:var(--ceil);clip-path:polygon(0 0,100% 0,100% 13%,24% 11%,0 2%)}
 #room h1{position:relative;font-size:clamp(30px,8vw,46px);font-weight:700;text-align:center;padding:0 16px}
 #room h1+p{position:relative;text-align:center;color:var(--soft);padding:6px 16px 22px}
-#lc{position:relative;margin:-8px auto 22px}
 #cab{position:relative;width:min(94vw,820px);margin:auto auto 0;z-index:1}
 #deck{display:grid;grid-template-columns:13% 33% 1fr 13%;align-items:end;gap:2%;padding:0 3%}
 .spk{aspect-ratio:.62;background:linear-gradient(100deg,#2c2a29,#141313 70%);border-radius:3px 3px 0 0;position:relative;box-shadow:0 0 0 1px #0006}
@@ -73,17 +72,18 @@ header>div{max-width:1100px;margin:auto;display:flex;gap:8px;align-items:center}
 #floor{min-height:max(76px,11vh);grid-auto-flow:column;justify-content:center;margin-top:-12px;background:linear-gradient(#0005,#0000 40%),repeating-linear-gradient(92deg,#a9512099 0 90px,#8d3d1499 90px 92px,#b7602c99 92px 170px,#7e361199 170px 172px),#9c4a1f;display:grid;place-items:center;padding-top:14px}
 #floor button{color:#fff;font-weight:600;min-height:44px;padding:0 18px;text-decoration:underline;text-underline-offset:4px}
 </style>
-<main id="room"><h1>My record cabinet</h1><p id="sum">Opening the cabinet…</p><button class="btn main" id="lc" hidden>Load my covers</button>
+<main id="room"><h1>My record cabinet</h1><p id="sum">Opening the cabinet…</p>
 <div id="cab"><div id="deck"><div class="spk"></div><button id="rack" data-go="rack"></button>
 <svg id="tt" viewBox="0 0 300 104" aria-hidden="true"><path d="M34 14h232l26 50H8z" fill="#cfd4d655" stroke="#8b8f92" stroke-width="1.5"/><ellipse cx="135" cy="51" rx="92" ry="24" fill="#8a8c8e"/><ellipse cx="135" cy="48" rx="90" ry="23" fill="#141212"/><ellipse cx="135" cy="48" rx="66" ry="16" fill="none" stroke="#333"/><ellipse cx="135" cy="48" rx="80" ry="20" fill="none" stroke="#2e2b2b"/><ellipse cx="135" cy="48" rx="28" ry="7" fill="#e58a2b"/><circle cx="135" cy="47" r="2" fill="#ddd"/><path d="M250 26l-18 26-34 9" fill="none" stroke="#c9ccce" stroke-width="4" stroke-linecap="round"/><circle cx="250" cy="28" r="8" fill="#2b2b2b"/><rect x="4" y="66" width="292" height="26" rx="3" fill="#1b1b1c"/><rect x="24" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><rect x="222" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><rect x="252" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><path d="M28 92h36v8H28zM236 92h36v8h-36z" fill="#0f0f10"/></svg>
 <div class="spk"></div></div>
 <div id="box"><div id="bays"></div><div></div></div><div id="kick"></div></div>
-<div id="floor"><button data-go="all">See every record</button><button id="bk">Covers and backup</button></div></main>
+<div id="floor"><button data-go="all">See every record</button><button id="bk">Backup</button></div><p id="credit">Album art and links from <a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify</a></p></main>
 
 <style>
 .view{flex:1;width:100%;max-width:1100px;margin:auto;padding:14px 16px 32px}
 .top{display:flex;align-items:center;gap:8px;margin-bottom:12px}.top h2{font-size:26px;font-weight:700;flex:1}.top .ico:first-child{margin-left:-10px}
 /* bin */
+#credit{position:relative;color:#fff;font-size:13px;margin:0;padding-bottom:10px;text-align:center;background:#5a2a12}#credit a{color:#fff}
 #bin{display:flex;flex-direction:column;padding:10px 0 0;max-width:none;overflow:hidden;--s:min(85vw,52vh,560px)}
 #bin h2#bt{font-size:clamp(21px,6vw,26px)}
 #bin .top{padding:0 16px;width:100%;max-width:760px;margin:0 auto}
@@ -144,7 +144,7 @@ dialog::backdrop{background:#120a05b8}dialog h2{font-size:24px;margin-bottom:12p
 <div id="cap"><div><button class="ico" id="pv" aria-label="Previous record"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div aria-live="polite"><h2 id="ct"></h2><p id="ca"></p><p id="cn" class="hint"></p></div><button class="ico" id="nx" aria-label="Next record"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <input id="seek" type="range" min="0" aria-label="Skip through the drawer"><p class="hint" id="tip" style="text-align:center">Tap the sleeve to pull it out</p></div></section>
 <section id="grid" class="view" hidden></section><section id="alb" class="view" hidden></section><section id="arr" class="view" hidden></section>
-<dialog id="ed"></dialog><dialog id="bd"><h2>Covers and backup</h2><p>Everything is kept on this device only. Load a covers or backup file to fill in the artwork, and save a backup now and then so you don’t lose your changes.</p><p id="bs" class="hint" role="status" style="margin-top:10px"></p><div class="acts"><button class="btn main" id="bi">Load a file</button><button class="btn" id="be">Save a backup</button><button class="btn" id="bx">Close</button></div></dialog><input id="zf" type="file" accept=".zip,application/zip" hidden><dialog id="cr"><h2>Set the cover</h2><div id="cb"><canvas width="700" height="700"></canvas></div><label style="margin-top:12px">Zoom<input id="zm" type="range" min="1" max="4" step=".01" value="1" style="padding:0;border:0;background:none;accent-color:#a9281d"></label><p class="hint">Drag the photo so the sleeve fills the square.</p><div class="acts"><button class="btn main" id="cs">Use this cover</button><button class="btn" id="cx">Cancel</button></div></dialog>
+<dialog id="ed"></dialog><dialog id="bd"><h2>Backup</h2><p>Your changes are kept on this device only. Save a backup now and then, or load one here to move your cabinet to another device.</p><p id="bs" class="hint" role="status" style="margin-top:10px"></p><div class="acts"><button class="btn main" id="bi">Load a backup</button><button class="btn" id="be">Save a backup</button><button class="btn" id="bx">Close</button></div></dialog><input id="zf" type="file" accept=".zip,application/zip" hidden><dialog id="cr"><h2>Set the cover</h2><div id="cb"><canvas width="700" height="700"></canvas></div><label style="margin-top:12px">Zoom<input id="zm" type="range" min="1" max="4" step=".01" value="1" style="padding:0;border:0;background:none;accent-color:#a9281d"></label><p class="hint">Drag the photo so the sleeve fills the square.</p><div class="acts"><button class="btn main" id="cs">Use this cover</button><button class="btn" id="cx">Cancel</button></div></dialog>
 <input id="file" type="file" accept="image/*" hidden>
 
 <script src="store.js"></script>
@@ -171,9 +171,19 @@ c=>rep(9,i=>`<path d="M${-10+i*14} 100l30-52h7l-30 52z" fill="${c}" opacity="${.
 c=>`<circle cx="70" cy="62" r="14" fill="${c}"/><path d="M0 82q22-20 46-4t54-8v30H0z" fill="${c}" opacity=".7"/><path d="M0 92q30-12 58-2t42-4v14H0z" fill="${c}"/>`,
 c=>rep(11,i=>`<rect x="${4+i*8.5}" y="${98-(12+((i*37+11)%35))}" width="5.5" height="50" fill="${c}"/>`),
 c=>rep(5,i=>`<rect x="${50-i*9-4}" y="${74-i*5-2}" width="${i*18+8}" height="${i*10+4}" rx="${i*5+2}" fill="none" stroke="${c}" stroke-width="2.6"/>`)];
-function sleeve(a,lazy){
-  const src=COVERS[a.cover]||COVERS[a.id]||'';
-  if(src)return `<span class="sl"><img src="${src}" alt="${E(a.title)} by ${E(a.artist)}" draggable="false" ${lazy?'loading="lazy"':''}></span>`;
+/* album art comes from Spotify's own image servers; a photo added in the app takes its place */
+let SART={},SP={};try{SART=JSON.parse(localStorage.art||'{}')}catch(e){}
+const artId=a=>/^[a-f0-9]{24}$|^ab[a-f0-9]{38}$/.test(SART[a.spotify]||'')?SART[a.spotify]:'';
+const artUrl=(h,big)=>'https://i.scdn.co/image/'+(h.length>24?h:(big?'ab67616d0000b273':'ab67616d00001e02')+h);
+const hasArt=a=>COVERS[a.cover]||COVERS[a.id]||artId(a);
+addEventListener('error',e=>{const i=e.target;if(i?.tagName!=='IMG'||!i.dataset.a)return;if(i.dataset.s){i.src=i.dataset.s;i.dataset.s='';return}const x=by(i.dataset.a),t=document.createElement('template');if(!x)return;t.innerHTML=sleeve(x,0,1);const o=i.closest('.sl'),n=t.content.firstChild;if(o.id)n.id=o.id;o.innerHTML=n.innerHTML;o.style.setProperty('--a',n.style.getPropertyValue('--a'));o.style.setProperty('--c',n.style.getPropertyValue('--c'));o.style.setProperty('--fs',n.style.getPropertyValue('--fs'))},true);
+/* records added later: ask Spotify for the art behind their link */
+const asked=new Set();
+async function findArt(){let got=0;for(const a of A){const k=a.spotify;if(!k||SART[k]||asked.has(k))continue;asked.add(k);try{const j=await fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(spUrl(k))).then(r=>r.json()),h=String(j.thumbnail_url||'').split('/').pop().replace(/^ab67616d00001e02/,'');if(/^[a-f0-9]{24}$|^ab[a-f0-9]{38}$/.test(h)){SART[k]=h;got=1}}catch(e){}}
+  if(got){try{const o={};for(const k in SART)if(!SP.art?.[k])o[k]=SART[k];localStorage.art=JSON.stringify(o)}catch(e){}if(!busy&&!document.querySelector('dialog[open]'))route()}}
+function sleeve(a,lazy,plain){
+  const own=COVERS[a.cover]||COVERS[a.id],sp=own||plain?'':artId(a),src=plain?'':own||(sp?artUrl(sp,!lazy):'');
+  if(src)return `<span class="sl"><img src="${src}" alt="${E(a.title)} by ${E(a.artist)}" draggable="false" ${sp?`data-a="${E(a.id)}" data-s="${lazy?'':artUrl(sp)}"`:''} ${lazy?'loading="lazy"':''}></span>`;
   const h=hash(a.id),[bg,c,ink]=PAL[h%10],[f,k]=FONT[(h>>>5)%4],t=String(a.title),w=Math.max(...t.split(/\s+/).map(x=>x.length)),fs=Math.min(16.5,128/Math.max(w,5),t.length>26?10.5:t.length>16?12:16.5)*k;
   return `<span class="sl" style="--a:${bg};--c:${ink};--fs:${fs.toFixed(1)}cqw"><svg viewBox="0 0 100 100" aria-hidden="true">${ART[(h>>>9)%8](c)}</svg><span><i>${E(a.artist)}</i><b style="font-family:'${f}',sans-serif">${E(t)}</b></span></span>`;
 }
@@ -240,7 +250,7 @@ const back=()=>{const t=trail.pop()??'';at=t;try{location.hash=t}catch(e){}route
 function room(){
   if(!ready)$('bays').innerHTML=[1,2,3].map(i=>`<div class="bay"><span class="in"></span><span class="lip">${PL[i][1]}</span><span class="door"></span></div>`).join('');
   else{
-    $('sum').textContent=Object.keys(COVERS).length?`${A.length} records. Tap a drawer to flip through it.`:`${A.length} records. Your covers aren’t on this device yet.`;$('lc').hidden=!!Object.keys(COVERS).length;
+    $('sum').textContent=`${A.length} records. Tap a drawer to flip through it.`;
     $('bays').innerHTML=[1,2,3].map(d=>{const l=inD(d),f=l[last[d]||0]||l[0];return `<button class="bay" data-go="drawer-${d}" aria-label="Open the ${PL[d][1].toLowerCase()} drawer, ${l.length} records"><span class="in">${f?sleeve(f):''}</span><span class="lip">${PL[d][1]}<small>${l.length} records</small></span><span class="door" style="--x:${d*30}%"></span></button>`}).join('');
   }
   const r=inD(0),f=r[last[0]||0]||r[0];$('rack').setAttribute('aria-label',`Open the top rack, ${r.length} records`);
@@ -304,15 +314,15 @@ const clearAll=()=>{$('q').value='';for(const k in F)F[k]='';filters()};
 $('filters').addEventListener('click',e=>{if(e.target.id==='clr'){clearAll();route()}});
 $('grid').addEventListener('change',e=>{if(e.target.id==='srt'){sort=e.target.value;grid()}});
 /* album summary */
-const sid=s=>(String(s||'').match(/(?:album[/:])?([A-Za-z0-9]{22})(?:\?|$)/)||[])[1]||'';
+const sid=s=>{const m=String(s||'').match(/^(?:.*(album|playlist)[/:])?([A-Za-z0-9]{22})(?:\?.*)?$/);return m?(m[1]==='playlist'?'playlist:':'')+m[2]:''},spUrl=k=>'https://open.spotify.com/'+(k.startsWith('playlist:')?k.replace(':','/'):'album/'+k);
 function album(a){
-  const id=sid(a.spotify),url=id?'https://open.spotify.com/album/'+id:'https://open.spotify.com/search/'+encodeURIComponent(a.artist+' '+a.title)+(a.find?'/'+a.find:'/albums');
-  $('alb').innerHTML=`<div class="in2"><div class="art">${sleeve(a)}${COVERS[a.cover]||COVERS[a.id]?'':'<button class="btn cam" data-cover><svg class="i" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add cover photo</button>'}</div><div class="txt"><button class="ico x" data-hist aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  const id=sid(a.spotify),url=id?spUrl(id):'https://open.spotify.com/search/'+encodeURIComponent(a.artist+' '+a.title)+(a.find?'/'+a.find:'/albums');
+  $('alb').innerHTML=`<div class="in2"><div class="art">${sleeve(a)}${hasArt(a)?'':'<button class="btn cam" data-cover><svg class="i" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add cover photo</button>'}</div><div class="txt"><button class="ico x" data-hist aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 <h2 class="t">${E(a.title)}</h2><button class="ar" data-artist="${E(a.artist)}">${E(a.artist)}</button><p class="facts">${[a.year,a.genre,a.type?a.type+' album':''].filter(Boolean).map(E).join(' · ')}</p>
-<a class="btn play" href="${url}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>${id?'Play on Spotify':'Find on Spotify'}</a>${id?'':`<p class="hint">${a.find==='playlists'?'This one isn’t on Spotify as an album, so this looks for playlists of it.':'Opens a Spotify search. To go straight to the album, paste its link under Edit.'}</p>`}
+<a class="btn play" href="${url}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>${id?'Play on Spotify':'Find on Spotify'}</a>${id.startsWith('playlist:')?'<p class="hint">This one isn’t on Spotify as an album, so this opens a playlist of it.</p>':id?'':'<p class="hint">Opens a Spotify search. To go straight to the album and show its cover, paste its link under Edit.</p>'}
 ${a.note?`<p class="note">${E(a.note)}</p>`:''}${a.tracks?.length?`<h3>Tracklist</h3><ol>${a.tracks.map(t=>`<li>${E(t)}</li>`).join('')}</ol>`:'<h3>Tracklist</h3><p class="hint">Not added yet. Tap Edit to type it in from the sleeve.</p>'}
 <h3>Where it lives</h3><div class="seg" role="group" aria-label="Move to">${PL.map(p=>`<button data-mv="${p[0]}" aria-pressed="${+a.drawer===p[0]}">${p[1]}</button>`).join('')}</div>
-<div class="acts">${COVERS[a.cover]||COVERS[a.id]?'<button class="btn" data-cover>Change cover</button>':''}<button class="btn" data-edit>Edit</button><button class="btn" data-go="${PL[+a.drawer][2]}" data-at="${E(a.id)}">See it in place</button></div></div></div>`;
+<div class="acts">${hasArt(a)?'<button class="btn" data-cover>Change cover</button>':''}<button class="btn" data-edit>Edit</button><button class="btn" data-go="${PL[+a.drawer][2]}" data-at="${E(a.id)}">See it in place</button></div></div></div>`;
   $('alb').dataset.id=a.id;
 }
 $('alb').addEventListener('click',async e=>{
@@ -354,7 +364,7 @@ function edit(a,draft){
   $('ed').innerHTML=`<form id="ef"><h2>${a?'Edit record':'Add a record'}</h2><label>Album<input id="e-title" required value="${E(v.title)}"></label><label>Artist<input id="e-artist" required list="la" value="${E(v.artist)}"></label>
 <div class="two"><label>Year<input id="e-year" inputmode="numeric" pattern="(19|20)[0-9]{2}" title="Four digits, like 1977" value="${E(v.year)}"></label><label>Type<select id="e-type">${['Studio','Live','Compilation'].map(t=>`<option ${t===v.type?'selected':''}>${t}</option>`).join('')}</select></label></div>
 <div class="two"><label>Genre<input id="e-genre" list="lg" value="${E(v.genre)}"></label><label>Spot<select id="e-drawer">${PL.map(p=>`<option value="${p[0]}" ${p[0]===+v.drawer?'selected':''}>${p[1]}</option>`).join('')}</select></label></div>
-<label>Spotify album link (optional)<input id="e-spotify" value="${E(sid(v.spotify)?'https://open.spotify.com/album/'+sid(v.spotify):v.spotify)}" placeholder="In Spotify: Share, Copy link"></label><label>Notes<input id="e-note" value="${E(v.note)}"></label><label>Tracklist, one song per line<textarea id="e-tracks" rows="6">${E(Array.isArray(v.tracks)?v.tracks.join('\n'):v.tracks)}</textarea></label>
+<label>Spotify album link (optional)<input id="e-spotify" value="${E(sid(v.spotify)?spUrl(sid(v.spotify)):v.spotify)}" placeholder="In Spotify: Share, Copy link"></label><label>Notes<input id="e-note" value="${E(v.note)}"></label><label>Tracklist, one song per line<textarea id="e-tracks" rows="6">${E(Array.isArray(v.tracks)?v.tracks.join('\n'):v.tracks)}</textarea></label>
 <datalist id="la">${ar.map(x=>`<option value="${E(x)}">`).join('')}</datalist><datalist id="lg">${g.map(x=>`<option value="${E(x)}">`).join('')}</datalist><p id="ee" class="hint" role="alert"></p>
 <div class="acts"><button class="btn main">Save</button><button class="btn" type="button" data-x>Cancel</button>${a?'<button class="btn" type="button" data-del style="color:var(--red)">Remove</button>':''}</div></form>`;
   if(!$('ed').open)$('ed').showModal();
@@ -363,11 +373,11 @@ const form=()=>Object.fromEntries(['title','artist','year','type','genre','drawe
 $('ed').addEventListener('click',async e=>{if(e.target.hasAttribute('data-x'))$('ed').close();
   const d=e.target.closest('[data-del]');if(d){if(!d.dataset.sure){d.dataset.sure=1;d.textContent='Tap again to remove';return}
     try{await db.doc('albums/'+eid).delete();A=A.filter(a=>a.id!==eid);$('ed').close();filters();go('')}catch(x){$('ee').textContent='That didn’t save. Try again.'}}});
-$('ed').addEventListener('submit',async e=>{e.preventDefault();const f=form();if(f.spotify&&!/album[/:]/.test(f.spotify)||f.spotify&&!sid(f.spotify))return $('ee').textContent='That isn’t a Spotify album link. In Spotify, open the album, then Share and Copy link.';
+$('ed').addEventListener('submit',async e=>{e.preventDefault();const f=form();if(f.spotify&&!(/(album|playlist)[/:]/.test(f.spotify)&&sid(f.spotify)))return $('ee').textContent='That isn’t a Spotify album link. In Spotify, open the album, then Share and Copy link.';
   const {tracks,...g}=f,tl=tracks.split('\n').map(x=>x.trim()).filter(Boolean),v={...g,year:f.year?+f.year:null,drawer:+f.drawer,spotify:sid(f.spotify)},was=eid&&by(eid);
   if(tl.join('\n')!==(was?.tracks||[]).join('\n')){v.tracklist=tl;v.tracks=tl}
   if(!was||+was.drawer!==v.drawer)v.pos=(inD(v.drawer).at(-1)?.pos||0)+100;
-  if(was){if(await save(eid,v)){$('ed').close();filters();route()}else $('ee').textContent='That didn’t save. Try again.';return}
+  if(was){if(await save(eid,v)){$('ed').close();filters();route();findArt()}else $('ee').textContent='That didn’t save. Try again.';return}
   const id=(norm(v.artist+' '+v.title).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'record')+'-'+Date.now().toString(36);
   const doc={tracks:[],...v,cover:''};
   try{if(!db)throw 0;await db.doc('albums/'+id).set(doc);if(!by(id))A.push({...doc,id});$('ed').close();filters();go('album-'+id)}catch(x){$('ee').textContent='That didn’t save. Try again.'}});
@@ -381,10 +391,9 @@ $('zm').oninput=e=>{const z=+e.target.value,k=z/cz;cx=350-(350-cx)*k;cy=350-(350
 $('cx').onclick=()=>$('cr').close();
 $('cs').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='Saving…';try{const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.86)),u=await assets.upload(blob);if(await save(target,{cover:u.id})){$('cr').close();route()}}catch(x){$('cr').close();say(x?.message||'That photo didn’t upload. Try again.')}b.disabled=false;b.textContent='Use this cover'};
 /* covers and backup */
-$('bk').onclick=()=>{const n=Object.keys(COVERS).length;$('bs').textContent=n?`${n} covers on this device.`:'No covers on this device yet.';$('bd').showModal()};
-$('lc').onclick=()=>{$('bs').textContent='Pick your covers .zip file.';$('bd').showModal();$('zf').value='';$('zf').click()};
+$('bk').onclick=()=>{$('bs').textContent='';$('bd').showModal()};
 $('bx').onclick=()=>$('bd').close();$('bi').onclick=()=>{$('zf').value='';$('zf').click()};
-$('zf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('bs').textContent='Loading…';try{const r=await STORE.load(f);$('bs').textContent=r.covers||r.albums?`Loaded ${r.covers} covers${r.albums?` and ${r.albums} records`:''}.`:'That file has no covers or records in it.';route()}catch(x){$('bs').textContent='That file couldn’t be read. Pick the .zip file itself.'}};
+$('zf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('bs').textContent='Loading…';try{const r=await STORE.load(f);$('bs').textContent=r.covers||r.albums?'Loaded.':'That file isn’t a Record Cabinet backup.';route()}catch(x){$('bs').textContent='That file couldn’t be read. Pick the .zip file itself.'}};
 $('be').onclick=async()=>{$('bs').textContent='Preparing…';try{await STORE.save();$('bs').textContent='Backup ready.'}catch(x){$('bs').textContent=x?.name==='AbortError'?'Backup cancelled.':'The backup couldn’t be saved. Try again.'}};
 /* moving around */
 document.addEventListener('click',e=>{
@@ -402,11 +411,11 @@ const boot=async s=>{
   const use=n=>window.claude?.use?claude.use(n):null;
   use('assets')?.then(a=>assets=a);
   db=await use('db');if(!db)return say('Your records couldn’t be loaded. If this is a private tab, open the app normally.',true);
-  let first=true;const T=await fetch('tracks.json').then(r=>r.json()).catch(()=>({}));
+  let first=true;const J=u=>fetch(u).then(r=>r.json()).catch(()=>({})),[T,S]=await Promise.all([J('tracks.json'),J('spotify.json')]);SP=S;Object.assign(SART,S.art);
   db.collection('albums').limit(1000).onSnapshot(q=>{
-    if(busy)return;clearTimeout(none);const n=q.docs.map(d=>{const v=d.data();return{...v,id:d.id,tracks:v.tracklist||T[d.id]||[]}}),same=JSON.stringify(n)===JSON.stringify(A);
+    if(busy)return;clearTimeout(none);const n=q.docs.map(d=>{const v=d.data();return{...v,id:d.id,spotify:v.spotify||S.ids?.[d.id]||'',tracks:v.tracklist||T[d.id]||[]}}),same=JSON.stringify(n)===JSON.stringify(A);
     if(first&&!n.length&&q.metadata?.fromCache)return;
-    A=n;ready=true;say('');filters();
+    A=n;ready=true;say('');filters();setTimeout(findArt,400);
     if(!first&&(same||document.querySelector('dialog[open]')))return;
     if(first&&s?.ed)edit(by(s.eid),s.ed);first=false;route();
   },()=>{clearTimeout(none);say('Your records couldn’t be loaded. Reload to try again.',true)});
