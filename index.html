@@ -401,14 +401,14 @@ const hint=t=>$('wh').textContent=t;
 function wish(){
   $('wl').innerHTML=[...WL].sort((a,b)=>(b.added||0)-(a.added||0)).map(a=>`<li><button data-go="album-${E(a.id)}">${sleeve(a,1)}<b>${E(a.title)}</b><small>${E([a.artist,a.year].filter(Boolean).join(', '))}</small></button></li>`).join('');
   const a=by(asking);$('who').hidden=!a;if(!a)return;
-  const typed=$('wt')?.value||'';
-  $('who').innerHTML=`<b>Who made ${E(a.title)}?</b>${maybe.length?`<div class="row">${maybe.map((m,i)=>`<button class="btn" data-m="${i}">${E(m.artist)}${m.year?', '+m.year:''}</button>`).join('')}</div>`:''}<form id="wn"><input id="wt" aria-label="Artist" placeholder="Type the artist" autocomplete="off" value="${E(typed)}"><button class="btn main">Save</button><button class="btn" type="button" data-skip>Skip</button></form>`;
+  if($('who').dataset.id!==a.id){$('who').dataset.id=a.id;$('who').innerHTML=`<b>Who made ${E(a.title)}?</b><div class="row" id="wm"></div><form id="wn"><input id="wt" aria-label="Artist" placeholder="Type the artist" autocomplete="off"><button class="btn main">Save</button><button class="btn" type="button" data-skip>Skip</button></form>`}
+  $('wm').innerHTML=maybe.map((m,i)=>`<button class="btn" data-m="${i}">${E(m.artist)}${m.year?', '+m.year:''}</button>`).join('');
 }
-async function guess(title,go2=1){
+async function guess(title,n=0){
   const t=title.replace(/\s*[([][^)\]]*(remaster|deluxe|edition|expanded|anniversary|version|mono|stereo|bonus)[^)\]]*[)\]]/gi,'').replace(/\s+-\s+.*(remaster|deluxe|edition|version).*$/i,'').trim()||title,flat=x=>norm(x).replace(/[^\p{L}\p{N}]/gu,'');
   try{const q=await fetch('https://musicbrainz.org/ws/2/release-group?fmt=json&limit=50&query='+encodeURIComponent('releasegroup:"'+t.replace(/["\\]/g,' ')+'" AND primarytype:(album OR ep)'));if(!q.ok)throw 0;
     const seen=new Set();return (await q.json())['release-groups'].filter(g=>flat(g.title)===flat(t)).sort((a,b)=>(b.count||0)-(a.count||0)).map(g=>({artist:(g['artist-credit']||[]).map(c=>c.name+(c.joinphrase||'')).join(''),year:+String(g['first-release-date']||'').slice(0,4)||null})).filter(m=>m.artist&&!seen.has(m.artist)&&seen.add(m.artist)).slice(0,4)
-  }catch(e){if(!go2)return[];await new Promise(r=>setTimeout(r,1500));return guess(title,0)}
+  }catch(e){if(n>3)return[];await new Promise(r=>setTimeout(r,1500+n*1500));return guess(title,n+1)}
 }
 $('wf').addEventListener('submit',async e=>{e.preventDefault();
   const u=$('wu').value.trim(),m=u.match(/album[/:]([A-Za-z0-9]{22})/),short=u.match(/https:\/\/spotify\.(?:link|app\.link)\/[\w-]+/);
@@ -424,7 +424,7 @@ $('wf').addEventListener('submit',async e=>{e.preventDefault();
     if(WL.some(a=>a.spotify===k)){$('wu').value='';return hint(`${title} is already on your wishlist.`)}
     const own=A.find(a=>a.spotify===k);if(own){$('wu').value='';return hint(`You already own ${title}. It’s in the cabinet: ${PL[+own.drawer][1]}.`)}
     const id='w-'+Date.now().toString(36),doc={wish:true,added:Date.now(),title,artist:'',year:null,genre:'',type:'Studio',spotify:k,note:'',tracks:[],cover:''};
-    asking=id;maybe=[];if($('wt'))$('wt').value='';await db.doc('albums/'+id).set(doc);if(!by(id))WL.push({...doc,id});
+    asking=id;maybe=[];await db.doc('albums/'+id).set(doc);if(!by(id))WL.push({...doc,id});
     $('wu').value='';hint(`Added ${title}.`);findArt();wish();
     guess(title).then(l=>{if(asking===id&&l.length){maybe=l;if(!$('wish').hidden)wish()}});
   }catch(x){asking='';hint('That didn’t save. Try again.')}finally{$('wa').disabled=false}
