@@ -6,4 +6,5 @@ My vinyl collection as a phone app, styled after the record cabinet I built. Tap
 
 - `index.html` is the app, `store.js` is on-device storage and backup, `sw.js` makes it work offline.
 - `albums.json` is the starting collection and `tracks.json` the tracklists. `albums.json` is read once, on first open. After that, changes live on the device.
+- Wishlist: paste a Spotify album link to add a record to buy. The title and cover come from Spotify, and artist suggestions come from MusicBrainz. Like other edits, it is kept on the device.
 - `spotify.json` links each record to Spotify. Album art loads from Spotify's servers, so no cover images are stored in this repo.
