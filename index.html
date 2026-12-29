@@ -69,15 +69,15 @@ header>div{max-width:1100px;margin:auto;display:flex;gap:8px;align-items:center}
 .bay:hover .lip,.bay:active .lip{transform:translateY(5px) scale(1.03)}
 #bays+div{height:9px;background:var(--plyh);margin:0 -8px}
 #kick{height:20px;margin:0 4%;background:linear-gradient(#a8835a,#d8b88e 40%)}
-#floor{min-height:max(76px,11vh);grid-auto-flow:column;justify-content:center;margin-top:-12px;background:linear-gradient(#0005,#0000 40%),repeating-linear-gradient(92deg,#a9512099 0 90px,#8d3d1499 90px 92px,#b7602c99 92px 170px,#7e361199 170px 172px),#9c4a1f;display:grid;place-items:center;padding-top:14px}
-#floor button{color:#fff;font-weight:600;min-height:44px;padding:0 clamp(8px,2.6vw,18px);text-decoration:underline;text-underline-offset:4px}
+#floor{min-height:max(76px,11vh);gap:8px;padding-inline:8px;grid-auto-flow:column;justify-content:center;margin-top:-12px;background:linear-gradient(#0005,#0000 40%),repeating-linear-gradient(92deg,#a9512099 0 90px,#8d3d1499 90px 92px,#b7602c99 92px 170px,#7e361199 170px 172px),#9c4a1f;display:grid;place-items:center;padding-top:14px}
+#floor button{background:#f4f1ea;color:#231a12;font-weight:600;font-size:15px;min-height:44px;padding:0 clamp(9px,3.4vw,20px);border-radius:22px;white-space:nowrap;box-shadow:0 2px 5px #0005;transition:transform .12s,background .12s}#floor button:hover{background:#fff}#floor button:active{transform:scale(.96);background:#e2dccf}#floor button:focus-visible{outline-color:#fff}
 </style>
 <main id="room"><h1>My record cabinet</h1><p id="sum">Opening the cabinet…</p>
 <div id="cab"><div id="deck"><div class="spk"></div><button id="rack" data-go="rack"></button>
 <svg id="tt" viewBox="0 0 300 104" aria-hidden="true"><path d="M34 14h232l26 50H8z" fill="#cfd4d655" stroke="#8b8f92" stroke-width="1.5"/><ellipse cx="135" cy="51" rx="92" ry="24" fill="#8a8c8e"/><ellipse cx="135" cy="48" rx="90" ry="23" fill="#141212"/><ellipse cx="135" cy="48" rx="66" ry="16" fill="none" stroke="#333"/><ellipse cx="135" cy="48" rx="80" ry="20" fill="none" stroke="#2e2b2b"/><ellipse cx="135" cy="48" rx="28" ry="7" fill="#e58a2b"/><circle cx="135" cy="47" r="2" fill="#ddd"/><path d="M250 26l-18 26-34 9" fill="none" stroke="#c9ccce" stroke-width="4" stroke-linecap="round"/><circle cx="250" cy="28" r="8" fill="#2b2b2b"/><rect x="4" y="66" width="292" height="26" rx="3" fill="#1b1b1c"/><rect x="24" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><rect x="222" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><rect x="252" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><path d="M28 92h36v8H28zM236 92h36v8h-36z" fill="#0f0f10"/></svg>
 <div class="spk"></div></div>
 <div id="box"><div id="bays"></div><div></div></div><div id="kick"></div></div>
-<div id="floor"><button data-go="all">See every record</button><button data-go="wishlist" id="wb">Wishlist</button><button id="bk">Backup</button></div><p id="credit">Album art and links from <a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify</a></p></main>
+<div id="floor"><button data-go="all">All records</button><button data-go="wishlist" id="wb">Wishlist</button><button id="bk">Backup</button></div><p id="credit">Album art and links from <a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify</a></p></main>
 
 <style>
 .view{flex:1;width:100%;max-width:1100px;margin:auto;padding:14px 16px 32px}
