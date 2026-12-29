@@ -69,15 +69,15 @@ header>div{max-width:1100px;margin:auto;display:flex;gap:8px;align-items:center}
 .bay:hover .lip,.bay:active .lip{transform:translateY(5px) scale(1.03)}
 #bays+div{height:9px;background:var(--plyh);margin:0 -8px}
 #kick{height:20px;margin:0 4%;background:linear-gradient(#a8835a,#d8b88e 40%)}
-#floor{min-height:max(76px,11vh);gap:8px;padding-inline:8px;grid-auto-flow:column;justify-content:center;margin-top:-12px;background:linear-gradient(#0005,#0000 40%),repeating-linear-gradient(92deg,#a9512099 0 90px,#8d3d1499 90px 92px,#b7602c99 92px 170px,#7e361199 170px 172px),#9c4a1f;display:grid;place-items:center;padding-top:14px}
-#floor button{background:#f4f1ea;color:#231a12;font-weight:600;font-size:15px;min-height:44px;padding:0 clamp(9px,3.4vw,20px);border-radius:22px;white-space:nowrap;box-shadow:0 2px 5px #0005;transition:transform .12s,background .12s}#floor button:hover{background:#fff}#floor button:active{transform:scale(.96);background:#e2dccf}#floor button:focus-visible{outline-color:#fff}
+#floor{min-height:max(76px,11vh);gap:8px;padding-inline:8px;flex-wrap:wrap;justify-content:center;margin-top:-12px;background:linear-gradient(#0005,#0000 40%),repeating-linear-gradient(92deg,#a9512099 0 90px,#8d3d1499 90px 92px,#b7602c99 92px 170px,#7e361199 170px 172px),#9c4a1f;display:flex;align-items:center;padding-top:14px}
+#floor button{background:#f4f1ea;color:#231a12;font-weight:600;font-size:15px;min-height:44px;padding:0 clamp(9px,2.7vw,20px);border-radius:22px;white-space:nowrap;box-shadow:0 2px 5px #0005;transition:transform .12s,background .12s}#floor button:hover{background:#fff}#floor button:active{transform:scale(.96);background:#e2dccf}#floor button:focus-visible{outline-color:#fff}
 </style>
 <main id="room"><h1>My record cabinet</h1><p id="sum">Opening the cabinet…</p>
 <div id="cab"><div id="deck"><div class="spk"></div><button id="rack" data-go="rack"></button>
 <svg id="tt" viewBox="0 0 300 104" aria-hidden="true"><path d="M34 14h232l26 50H8z" fill="#cfd4d655" stroke="#8b8f92" stroke-width="1.5"/><ellipse cx="135" cy="51" rx="92" ry="24" fill="#8a8c8e"/><ellipse cx="135" cy="48" rx="90" ry="23" fill="#141212"/><ellipse cx="135" cy="48" rx="66" ry="16" fill="none" stroke="#333"/><ellipse cx="135" cy="48" rx="80" ry="20" fill="none" stroke="#2e2b2b"/><ellipse cx="135" cy="48" rx="28" ry="7" fill="#e58a2b"/><circle cx="135" cy="47" r="2" fill="#ddd"/><path d="M250 26l-18 26-34 9" fill="none" stroke="#c9ccce" stroke-width="4" stroke-linecap="round"/><circle cx="250" cy="28" r="8" fill="#2b2b2b"/><rect x="4" y="66" width="292" height="26" rx="3" fill="#1b1b1c"/><rect x="24" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><rect x="222" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><rect x="252" y="76" width="22" height="5" rx="2" fill="#4c4c4e"/><path d="M28 92h36v8H28zM236 92h36v8h-36z" fill="#0f0f10"/></svg>
 <div class="spk"></div></div>
 <div id="box"><div id="bays"></div><div></div></div><div id="kick"></div></div>
-<div id="floor"><button data-go="all">All records</button><button data-go="wishlist" id="wb">Wishlist</button><button id="bk">Backup</button></div><p id="credit">Album art and links from <a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify</a></p></main>
+<div id="floor"><button data-go="all">All records</button><button data-go="wishlist" id="wb">Wishlist</button><button id="bk">Backup</button><button id="lb">Lights</button></div><p id="credit">Album art and links from <a href="https://open.spotify.com" target="_blank" rel="noopener">Spotify</a></p></main>
 
 <style>
 .view{flex:1;width:100%;max-width:1100px;margin:auto;padding:14px 16px 32px}
@@ -144,6 +144,9 @@ html{overscroll-behavior-y:none}
 #arr .sl>span{display:none}#arr .sl>svg{top:-22%}#arr li select{width:auto;min-height:44px;padding:0 4px;font-size:16px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 /* dialogs */
+#lg .sw{display:grid;grid-template-columns:1fr 52px;align-items:center;min-height:48px;font-size:16px;margin:8px 0 0}#lg .sw input{appearance:none;margin:0;width:52px;height:32px;min-height:0;border-radius:16px;border:0;padding:0;background:#8a8078;position:relative;cursor:pointer;transition:background .15s}#lg .sw input::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:translate .15s}#lg .sw input:checked{background:#2f8f4e}#lg .sw input:checked::after{translate:20px 0}
+#lg .seg{grid-template-columns:1fr 1fr;margin-top:8px}#ls{padding:10px 12px;border-radius:10px;background:var(--card)}#lc{display:flex;height:26px;border-radius:13px;overflow:hidden;margin-top:10px}#lc i{flex:1}
+#lg summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px;margin-top:8px}#lg ol{margin:0;padding-left:22px}#lg li{margin-bottom:10px}#lg .cp{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:8px}#lg .cp label{margin:0}
 dialog{border:0;border-radius:18px;background:var(--wall);color:var(--ink);width:min(94vw,480px);padding:18px;max-height:92vh;max-height:92dvh;overflow:auto}
 dialog::backdrop{background:#120a05b8}dialog h2{font-size:24px;margin-bottom:12px}dialog label{display:block;font-weight:600;font-size:14px;margin-bottom:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -155,7 +158,12 @@ dialog::backdrop{background:#120a05b8}dialog h2{font-size:24px;margin-bottom:12p
 <input id="seek" type="range" min="0" aria-label="Skip through the drawer"><p class="hint" id="tip" style="text-align:center">Swipe to flip. Tap the sleeve to pull it out.</p></div></section>
 <section id="grid" class="view" hidden></section><section id="wish" class="view" hidden><div class="top"><button class="ico" data-back aria-label="Back to the cabinet"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Wishlist</h2></div>
 <form id="wf" novalidate><input id="wu" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a Spotify album link" aria-label="Spotify album link"><button class="btn main" id="wa">Add</button></form><p class="hint" id="wh" role="status">In Spotify, open the album, then Share and Copy link.</p><div id="who" hidden></div><ul id="wl"></ul></section><section id="alb" class="view" hidden></section><section id="arr" class="view" hidden></section>
-<dialog id="ed"></dialog><dialog id="bd"><h2>Backup</h2><p>Your changes are kept on this device only. Save a backup now and then, or load one here to move your cabinet to another device.</p><p id="bs" class="hint" role="status" style="margin-top:10px"></p><div class="acts"><button class="btn main" id="bi">Load a backup</button><button class="btn" id="be">Save a backup</button><button class="btn" id="bx">Close</button></div></dialog><input id="zf" type="file" accept=".zip,application/zip" hidden><dialog id="cr"><h2>Set the cover</h2><div id="cb"><canvas width="700" height="700"></canvas></div><label style="margin-top:12px">Zoom<input id="zm" type="range" min="1" max="4" step=".01" value="1" style="padding:0;border:0;background:none;accent-color:#a9281d"></label><p class="hint">Drag the photo so the sleeve fills the square.</p><div class="acts"><button class="btn main" id="cs">Use this cover</button><button class="btn" id="cx">Cancel</button></div></dialog>
+<dialog id="ed"></dialog><dialog id="bd"><h2>Backup</h2><p>Your changes are kept on this device only. Save a backup now and then, or load one here to move your cabinet to another device.</p><p id="bs" class="hint" role="status" style="margin-top:10px"></p><div class="acts"><button class="btn main" id="bi">Load a backup</button><button class="btn" id="be">Save a backup</button><button class="btn" id="bx">Close</button></div></dialog><dialog id="lg"><h2>Cabinet lights</h2><p id="ls" role="status"></p><div id="lc" aria-hidden="true" hidden></div>
+<label class="sw">Match the lights to the album<input type="checkbox" id="lo" role="switch"></label><div class="seg" role="group" aria-label="Light style"><button data-st="blend">Blend of 3 colors</button><button data-st="solid">One color</button></div>
+<details id="ld"><summary>Set up your WLED strip</summary><ol><li>In the WLED app, open your strip, then Config, then Sync Interfaces. Scroll down to MQTT.</li><li>Tick Enable MQTT and fill in these three. Leave the username, password and other boxes as they are.
+<div class="cp"><label>Broker<input id="lk" readonly value="broker.hivemq.com"></label><button class="btn" data-cp="lk">Copy</button></div><label style="margin-top:8px">Port<input readonly value="1883"></label><div class="cp"><label>Device Topic<input id="lt" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" data-cp="lt">Copy</button></div></li><li>Tap Save, then unplug the strip’s controller and plug it back in.</li></ol>
+<p class="hint">Colors travel through a free public relay run by HiveMQ. The Device Topic works like a password for your lights, so don’t share it. To use another phone, type the same topic there.</p></details>
+<div class="acts"><button class="btn main" id="lx">Done</button><button class="btn" id="lf">Turn lights off</button></div></dialog><input id="zf" type="file" accept=".zip,application/zip" hidden><dialog id="cr"><h2>Set the cover</h2><div id="cb"><canvas width="700" height="700"></canvas></div><label style="margin-top:12px">Zoom<input id="zm" type="range" min="1" max="4" step=".01" value="1" style="padding:0;border:0;background:none;accent-color:#a9281d"></label><p class="hint">Drag the photo so the sleeve fills the square.</p><div class="acts"><button class="btn main" id="cs">Use this cover</button><button class="btn" id="cx">Cancel</button></div></dialog>
 <input id="file" type="file" accept="image/*" hidden>
 
 <script src="store.js"></script>
@@ -290,7 +298,7 @@ function draw(){
     else{el.style.transform=`translateY(${-k*s*.12}px) perspective(${s*3}px) rotateX(${5+k*88}deg)`;el.style.setProperty('--d',-k*.45);el.style.opacity=k<-.8?(1+k)*5:1}
   });
   const n=Math.max(0,Math.min(list.length-1,Math.round(x)));
-  if(n!==cur){cur=n;last[binD]=n;const a=list[n];$('ct').textContent=a.title;$('ca').textContent=a.artist+(a.year?', '+a.year:'');$('cn').textContent=`${n+1} of ${list.length}`;if(document.activeElement!==$('seek')||+$('seek').value!==n)$('seek').value=n;$('pv').style.opacity=n?1:.3;$('nx').style.opacity=n<list.length-1?1:.3}
+  if(n!==cur){cur=n;last[binD]=n;const a=list[n];glow(a);$('ct').textContent=a.title;$('ca').textContent=a.artist+(a.year?', '+a.year:'');$('cn').textContent=`${n+1} of ${list.length}`;if(document.activeElement!==$('seek')||+$('seek').value!==n)$('seek').value=n;$('pv').style.opacity=n?1:.3;$('nx').style.opacity=n<list.length-1?1:.3}
 }
 const flip=(i,jump)=>{i=Math.max(0,Math.min(list.length-1,i));$('scr').scrollTo({left:i*W(),behavior:jump||calm.matches?'instant':'smooth'})};
 const openCur=()=>{if(list[cur])go('album-'+list[cur].id)};
@@ -357,7 +365,7 @@ function album(a){
 ${a.note?`<p class="note">${E(a.note)}</p>`:''}${a.tracks?.length?`<h3>Tracklist</h3><ol>${a.tracks.map(t=>`<li><a href="${E(songUrl(a,t))}" target="_blank" rel="noopener" aria-label="Play ${E(t)} on Spotify"><span>${E(t)}</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5l9 5.5-9 5.5z"/></svg></i></a></li>`).join('')}</ol>`:id?`<h3>Tracklist</h3><iframe class="emb" src="${E(spUrl(id).replace('.com/','.com/embed/'))}" title="Tracklist on Spotify" allow="encrypted-media; clipboard-write" loading="lazy"></iframe>`:'<h3>Tracklist</h3><p class="hint">Not added yet. Tap Edit to type it in from the sleeve.</p>'}
 <h3>${a.wish?'Got it? Put it in the cabinet':'Where it lives'}</h3><div class="seg${a.wish?' pick':''}" role="group" aria-label="Move to">${PL.map(p=>`<button data-mv="${p[0]}" aria-pressed="${!a.wish&&+a.drawer===p[0]}">${p[1]}</button>`).join('')}</div>
 <div class="acts">${hasArt(a)?'<button class="btn" data-cover>Change cover</button>':''}<button class="btn" data-edit>Edit</button>${a.wish?'<button class="btn" data-unwish style="color:var(--red)">Remove</button>':`<button class="btn" data-go="${PL[+a.drawer][2]}" data-at="${E(a.id)}">See it in place</button>`}</div></div></div>`;
-  $('alb').dataset.id=a.id;
+  $('alb').dataset.id=a.id;glow(a);
 }
 $('alb').addEventListener('click',async e=>{
   const id=$('alb').dataset.id,b=e.target.closest('button');if(!b){if(e.target.closest('.sl')&&Date.now()-opened>500)back();return}
@@ -471,6 +479,58 @@ $('bk').onclick=()=>{$('bs').textContent='';$('bd').showModal()};
 $('bx').onclick=()=>$('bd').close();$('bi').onclick=()=>{$('zf').value='';$('zf').click()};
 $('zf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('bs').textContent='Loading…';try{const r=await STORE.load(f);$('bs').textContent=r.covers||r.albums?'Loaded.':'That file isn’t a Record Cabinet backup.';route()}catch(x){$('bs').textContent='That file couldn’t be read. Pick the .zip file itself.'}};
 $('be').onclick=async()=>{$('bs').textContent='Preparing…';try{await STORE.save();$('bs').textContent='Backup ready.'}catch(x){$('bs').textContent=x?.name==='AbortError'?'Backup cancelled.':'The backup couldn’t be saved. Try again.'}};
+/* cabinet lights: three colors from the cover go to the WLED strip through an MQTT relay, because a secure page can't call the strip directly */
+let L={on:false,st:'blend',topic:''};try{Object.assign(L,JSON.parse(localStorage.lights||'{}'))}catch(e){}
+const keepL=()=>{try{localStorage.lights=JSON.stringify(L)}catch(e){}};
+const tones=new Map(),WARM=[[255,170,90],[255,140,60],[255,190,120]];
+async function colorsOf(a){
+  const own=COVERS[a.cover]||COVERS[a.id],h=own?'':artId(a),key=own||h;if(!key)return WARM;if(tones.has(key))return tones.get(key);
+  const b=await fetch(own||(h.length>24?artUrl(h)+'?c':'https://i.scdn.co/image/ab67616d00004851'+h)).then(r=>{if(!r.ok)throw 0;return r.blob()}),m=await createImageBitmap(b),c=document.createElement('canvas');c.width=c.height=48;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(m,0,0,48,48);const d=x.getImageData(0,0,48,48).data,B=Array.from({length:24},()=>({w:0,x:0,y:0,s:0}));let sum=0;
+  for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2])/255,mn=Math.min(d[i],d[i+1],d[i+2])/255,k=mx-mn;if(k<.09||mx<.14)continue;
+    const [r,g,b]=[d[i]/255,d[i+1]/255,d[i+2]/255],u=(mx===r?((g-b)/k+6)%6:mx===g?(b-r)/k+2:(r-g)/k+4)/6,sat=k/mx,w=sat*k,q=B[Math.floor(u*24)%24];q.w+=w;q.x+=w*Math.cos(u*2*Math.PI);q.y+=w*Math.sin(u*2*Math.PI);q.s+=w*sat;sum+=w}
+  let out=WARM;
+  if(sum>14){const hue=q=>(Math.atan2(q.y,q.x)/(2*Math.PI)+1)%1,far=(p,q)=>{const z=Math.abs(p-q);return Math.min(z,1-z)},pick=[];
+    for(const q of [...B].filter(q=>q.w>sum*.03).sort((p,q)=>q.w-p.w))if(pick.length<3&&pick.every(p=>far(hue(p),hue(q))>.075))pick.push(q);
+    /* LEDs wash colors out, so push the saturation up */
+    const rgb=(u,sat,v)=>[5,3,1].map(n=>{const k=(n+u*6)%6;return Math.round(255*v*(1-sat*Math.max(0,Math.min(k,4-k,1))))});
+    out=pick.map((q,i)=>rgb(hue(q),Math.min(1,q.s/q.w*.6+.45),i?.85:1));
+    while(out.length<3)out.push(out.length===1?rgb((hue(pick[0])+.04)%1,.9,.6):out[0])}
+  tones.set(key,out);return out;
+}
+const MQ={ws:null,up:false,strip:'',ping:0,tries:0,sent:'',want:null};
+const enc=t=>{const b=new TextEncoder().encode(t);return[b.length>>8,b.length&255,...b]};
+const pkt=(t,b)=>{let n=b.length;const l=[];do{let x=n%128;n>>=7;l.push(n?x|128:x)}while(n);MQ.ws.send(new Uint8Array([t,...l,...b]))};
+function link(){
+  if(!L.on||!L.topic||MQ.ws)return;const topic=L.topic;let ws;try{ws=new WebSocket('wss://broker.hivemq.com:8884/mqtt','mqtt')}catch(e){return}
+  MQ.ws=ws;ws.binaryType='arraybuffer';ws.onopen=()=>pkt(0x10,[...enc('MQTT'),4,2,0,45,...enc('cab'+Math.random().toString(36).slice(2,14))]);
+  ws.onmessage=e=>{if(MQ.ws!==ws)return;const d=new Uint8Array(e.data);let i=0;
+    while(i<d.length){const t=d[i++];let n=0,s=0,x;do{x=d[i++];n|=(x&127)<<s;s+=7}while(x&128);const b=d.subarray(i,i+n);i+=n;
+      if(t>>4===2){if(b[1]){ws.close();return}MQ.up=true;MQ.tries=0;MQ.sent='';clearInterval(MQ.ping);MQ.ping=setInterval(()=>pkt(0xC0,[]),30000);pkt(0x82,[0,1,...enc(topic+'/status'),0]);flush()}
+      else if(t>>4===3){const k=b[0]<<8|b[1],v=new TextDecoder().decode(b.subarray(2+k)),was=MQ.strip;MQ.strip=v==='online'||v==='offline'?v:was;if(v==='online'&&was==='offline'){MQ.sent='';flush()}}
+      lit()}};
+  ws.onclose=()=>{if(MQ.ws!==ws)return;unlink();lit();if(L.on&&!document.hidden)setTimeout(link,Math.min(30000,1500*2**MQ.tries++))};lit();
+}
+function unlink(){const w=MQ.ws;clearInterval(MQ.ping);MQ.ws=null;MQ.up=false;MQ.strip='';if(w)try{w.close()}catch(e){}}
+const publish=o=>pkt(0x30,[...enc(L.topic+'/api'),...new TextEncoder().encode(JSON.stringify(o))]);
+function flush(){if(!MQ.up||!MQ.want)return;const c=MQ.want,o={on:true,tt:8,seg:L.st==='solid'?{on:true,fx:0,pal:0,col:c}:{on:true,fx:110,sx:40,ix:90,pal:4,col:c}},t=JSON.stringify(o);if(t!==MQ.sent){MQ.sent=t;publish(o)}}
+let glowing=null,gt=0;
+function glow(a){glowing=a;if(!L.on)return;clearTimeout(gt);gt=setTimeout(async()=>{const id=a.id;try{const c=await colorsOf(a);if(glowing?.id!==id)return;MQ.want=c;link();flush();lit()}catch(e){}},400)}
+function lit(){
+  if(!$('lg').open)return;$('lo').checked=L.on;$('lg').querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===L.st));
+  $('ls').textContent=!L.on?'Off. Turn this on and the strip follows whichever record you flip to or open.':!MQ.up?(MQ.tries>1?'Can’t reach the relay. Check your connection.':'Connecting…'):MQ.strip==='online'?'Connected. Your strip is following the app.':MQ.strip==='offline'?'Your strip is offline. Check that it has power and Wi-Fi.':'Waiting for your strip. Finish the setup below if you haven’t yet.';
+  $('lc').hidden=!(L.on&&MQ.want);if(MQ.want)$('lc').innerHTML=(L.st==='solid'?MQ.want.slice(0,1):MQ.want).map(c=>`<i style="background:rgb(${c})"></i>`).join('');
+}
+$('lb').onclick=()=>{if(!L.topic){L.topic='cabinet-'+[...crypto.getRandomValues(new Uint8Array(16))].map(x=>'abcdefghjkmnpqrstuvwxyz23456789'[x%31]).join('');keepL()}
+  $('lt').value=L.topic;$('ld').open=MQ.strip!=='online';$('lg').showModal();lit()};
+$('lo').onchange=e=>{L.on=e.target.checked;keepL();if(L.on){MQ.tries=0;const a=glowing||inD(0)[last[0]||0]||A[0];if(a)glow(a);link()}else unlink();lit()};
+$('lt').onchange=e=>{const t=e.target.value.trim().replace(/[^\w-]/g,'').slice(0,32);if(t.length<8){e.target.value=L.topic;return}L.topic=e.target.value=t;keepL();unlink();link();lit()};
+$('lg').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.st){L.st=b.dataset.st;keepL();flush();lit()}
+  else if(b.dataset.cp){const i=$(b.dataset.cp);try{await navigator.clipboard.writeText(i.value);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}catch(x){i.focus();i.select()}}
+  else if(b.id==='lf'){if(MQ.up)publish({on:false});L.on=false;keepL();clearTimeout(gt);setTimeout(()=>{if(!L.on)unlink()},300);lit()}
+  else if(b.id==='lx')$('lg').close()});
+document.addEventListener('visibilitychange',()=>{if(!L.on)return;if(document.hidden)return;if(MQ.ws&&MQ.ws.readyState>1)unlink();link()});
 /* moving around */
 document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g){if(g.dataset.at){const a=by(g.dataset.at);last[+a.drawer]=inD(+a.drawer).indexOf(a)}return go(g.dataset.go)}
