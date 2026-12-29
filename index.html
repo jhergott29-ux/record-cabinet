@@ -97,6 +97,7 @@ header>div{max-width:1100px;margin:auto;display:flex;gap:8px;align-items:center}
 .rec .sl{box-shadow:0 0 0 1px #fff3,0 -4px 12px #0007}
 .rec::after{content:"";position:absolute;inset:0;background:#1a0d05;opacity:var(--d,0);pointer-events:none}
 #scr{position:absolute;inset:0;z-index:500;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:pointer}
+#scr,#scr i{touch-action:pan-x}#alb{touch-action:pan-y}
 #scr::-webkit-scrollbar{display:none}#scr i{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:normal}
 #front{position:absolute;z-index:400;left:0;right:0;bottom:0;height:calc(var(--s)*.23);background:url(c/wood.jpg) 50% 30%/120%;box-shadow:0 -5px 12px #0007;border-top:8px solid #c98f55}
 #front::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px;background:var(--plyh)}
@@ -146,7 +147,7 @@ dialog::backdrop{background:#120a05b8}dialog h2{font-size:24px;margin-bottom:12p
 <section id="bin" class="view" hidden><div class="top"><button class="ico" data-back aria-label="Back to the cabinet"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="bt"></h2><button class="btn" id="re">Rearrange</button></div>
 <div id="hold"><button class="dn" id="dl"></button><button class="dn" id="dr"></button><div id="stage"><div id="well"></div><div id="recs"></div><div id="front"></div><div id="scr" tabindex="0" aria-label="Records in this drawer. Use the arrow keys to flip, Enter to open."></div></div></div>
 <div id="cap"><div><button class="ico" id="pv" aria-label="Previous record"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div aria-live="polite"><h2 id="ct"></h2><p id="ca"></p><p id="cn" class="hint"></p></div><button class="ico" id="nx" aria-label="Next record"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-<input id="seek" type="range" min="0" aria-label="Skip through the drawer"><p class="hint" id="tip" style="text-align:center">Tap the sleeve to pull it out</p></div></section>
+<input id="seek" type="range" min="0" aria-label="Skip through the drawer"><p class="hint" id="tip" style="text-align:center">Swipe to flip. Tap the sleeve to pull it out.</p></div></section>
 <section id="grid" class="view" hidden></section><section id="wish" class="view" hidden><div class="top"><button class="ico" data-back aria-label="Back to the cabinet"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Wishlist</h2></div>
 <form id="wf" novalidate><input id="wu" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a Spotify album link" aria-label="Spotify album link"><button class="btn main" id="wa">Add</button></form><p class="hint" id="wh" role="status">In Spotify, open the album, then Share and Copy link.</p><div id="who" hidden></div><ul id="wl"></ul></section><section id="alb" class="view" hidden></section><section id="arr" class="view" hidden></section>
 <dialog id="ed"></dialog><dialog id="bd"><h2>Backup</h2><p>Your changes are kept on this device only. Save a backup now and then, or load one here to move your cabinet to another device.</p><p id="bs" class="hint" role="status" style="margin-top:10px"></p><div class="acts"><button class="btn main" id="bi">Load a backup</button><button class="btn" id="be">Save a backup</button><button class="btn" id="bx">Close</button></div></dialog><input id="zf" type="file" accept=".zip,application/zip" hidden><dialog id="cr"><h2>Set the cover</h2><div id="cb"><canvas width="700" height="700"></canvas></div><label style="margin-top:12px">Zoom<input id="zm" type="range" min="1" max="4" step=".01" value="1" style="padding:0;border:0;background:none;accent-color:#a9281d"></label><p class="hint">Drag the photo so the sleeve fills the square.</p><div class="acts"><button class="btn main" id="cs">Use this cover</button><button class="btn" id="cx">Cancel</button></div></dialog>
@@ -290,8 +291,24 @@ const openCur=()=>{if(list[cur])go('album-'+list[cur].id)};
 $('scr').addEventListener('scroll',()=>{raf=raf||requestAnimationFrame(draw)},{passive:true});
 addEventListener('resize',()=>{if(!$('bin').hidden&&cur>=0){flip(cur,true);raf=raf||requestAnimationFrame(draw)}});
 $('scr').addEventListener('click',e=>{const s=$('front').offsetHeight/.23,r=$('stage').getBoundingClientRect(),up=r.bottom-e.clientY-s*1.1;if(up>4)flip(cur+Math.max(1,Math.round(up/(s*.036))));else openCur()});
-{let y0=null,x0=0;const st=$('scr');st.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
-st.addEventListener('touchend',e=>{if(y0===null)return;const t=e.changedTouches[0],dy=t.clientY-y0,dx=t.clientX-x0;y0=null;if(Math.abs(dy)>36&&Math.abs(dy)>Math.abs(dx)*1.5){e.preventDefault();flip(cur+(dy>0?1:-1))}})}
+/* swipes: down or right-to-left is the next record, up or left-to-right the previous. sideways on the records is the strip's own scrolling */
+function swipes(el,{sides,upDown,act}){let p=null;
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];p=e.touches.length>1||t.clientX<22||t.clientX>innerWidth-22||e.target.closest('input,select,dialog')?null:{x:t.clientX,y:t.clientY,v:null}},{passive:true});
+  el.addEventListener('touchmove',e=>{if(!p)return;const t=e.touches[0],dx=Math.abs(t.clientX-p.x),dy=Math.abs(t.clientY-p.y);if(p.v===null&&dx+dy>2)p.v=dy>dx;if(e.cancelable&&(p.v?upDown():p.v===false&&sides))e.preventDefault()},{passive:false});
+  el.addEventListener('touchcancel',()=>p=null);
+  el.addEventListener('touchend',e=>{if(!p)return;const t=e.changedTouches[0],dx=t.clientX-p.x,dy=t.clientY-p.y,v=p.v;p=null;
+    if(v&&upDown()&&Math.abs(dy)>28){if(e.cancelable)e.preventDefault();act(dy>0?1:-1)}
+    else if(v===false&&sides&&Math.abs(dx)>40){if(e.cancelable)e.preventDefault();act(dx<0?1:-1)}})}
+swipes($('scr'),{sides:false,upDown:()=>true,act:k=>flip(cur+k)});
+swipes($('cap'),{sides:true,upDown:()=>document.documentElement.scrollHeight<=innerHeight+2,act:k=>flip(cur+k)});
+/* an open album swipes sideways; up and down still scroll its tracklist */
+swipes($('alb'),{sides:true,upDown:()=>false,act:k=>{
+  const a=by(openId);if(!a||document.querySelector('dialog[open]'))return;
+  const l=a.wish?wants():!$('grid').hidden?hits():inD(+a.drawer),i=l.findIndex(x=>x.id===a.id),n=i<0?null:l[i+k],box=$('alb').querySelector('.in2');
+  if(!n){if(!calm.matches)box.animate([{transform:'none'},{transform:`translateX(${-k*24}px)`},{transform:'none'}],{duration:220});return}
+  $('fly')?.remove();openId=n.id;at='album-'+n.id;try{location.hash=at}catch(e){}route();$('alb').scrollTop=0;
+  if(!n.wish&&$('grid').hidden){last[+n.drawer]=i+k;if(!$('bin').hidden&&binD===+n.drawer)flip(i+k,true)}
+  if(!calm.matches)$('alb').querySelector('.in2').animate([{opacity:.2,transform:`translateX(${k*90}px)`},{opacity:1,transform:'none'}],{duration:240,easing:'ease-out'})}});
 const slide=k=>{const q=PL[binD+k];if(!q)return;at=q[2];try{location.hash=at}catch(e){}route();if(!calm.matches)$('stage').animate([{opacity:0,transform:`translateX(${k*70}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'})};
 $('dl').onclick=()=>slide(-1);$('dr').onclick=()=>slide(1);
 $('pv').onclick=()=>flip(cur-1);$('nx').onclick=()=>flip(cur+1);$('seek').oninput=e=>flip(+e.target.value,true);$('re').onclick=()=>go('arrange-'+binD);
@@ -398,8 +415,9 @@ $('add').onclick=()=>$('wish').hidden||openId?edit(null):$('wu').focus();
 /* wishlist: a Spotify link gives the title and cover; MusicBrainz suggests who made it */
 let asking='',maybe=[];
 const hint=t=>$('wh').textContent=t;
+const wants=()=>[...WL].sort((a,b)=>(b.added||0)-(a.added||0));
 function wish(){
-  $('wl').innerHTML=[...WL].sort((a,b)=>(b.added||0)-(a.added||0)).map(a=>`<li><button data-go="album-${E(a.id)}">${sleeve(a,1)}<b>${E(a.title)}</b><small>${E([a.artist,a.year].filter(Boolean).join(', '))}</small></button></li>`).join('');
+  $('wl').innerHTML=wants().map(a=>`<li><button data-go="album-${E(a.id)}">${sleeve(a,1)}<b>${E(a.title)}</b><small>${E([a.artist,a.year].filter(Boolean).join(', '))}</small></button></li>`).join('');
   const a=by(asking);$('who').hidden=!a;if(!a)return;
   if($('who').dataset.id!==a.id){$('who').dataset.id=a.id;$('who').innerHTML=`<b>Who made ${E(a.title)}?</b><div class="row" id="wm"></div><form id="wn"><input id="wt" aria-label="Artist" placeholder="Type the artist" autocomplete="off"><button class="btn main">Save</button><button class="btn" type="button" data-skip>Skip</button></form>`}
   $('wm').innerHTML=maybe.map((m,i)=>`<button class="btn" data-m="${i}">${E(m.artist)}${m.year?', '+m.year:''}</button>`).join('');
